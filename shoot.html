@@ -117,6 +117,23 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0;font-weight:600;lette
 .flowline span{background:var(--card);border-radius:999px;padding:6px 14px}
 .flowline span.on{background:var(--blue);color:#fff}
 .flowline em{font-style:normal;color:var(--mute)}
+/* must */
+.must{border:3px solid #E5484D;background:light-dark(#FFF5F5,#2a1617)}
+.must .badge{display:inline-block;background:#E5484D;color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:4px 14px;margin-bottom:12px}
+.must h2{color:light-dark(#C62A2F,#ff8a8d)}
+.must .head p{color:var(--sub)}
+.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:r}
+.rules li{counter-increment:r;background:var(--panel);border-radius:16px;padding:20px;border-top:5px solid #E5484D;display:flex;flex-direction:column;gap:8px}
+.rules li::before{content:counter(r);width:34px;height:34px;border-radius:50%;background:#E5484D;color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
+.rules b{font-size:18px;font-weight:700;line-height:1.35}
+.rules p{margin:0;font-size:15px;line-height:1.55}
+.rules small{display:block;font-size:13.5px;color:var(--mute);line-height:1.5;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+@media(max-width:900px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.rules{grid-template-columns:minmax(0,1fr)}}
+.ph{position:relative}
+.ph .bad{position:absolute;left:1%;top:36%;width:40%;height:62%;border:3px dashed #E5484D;border-radius:8px}
+.ph .bad span{position:absolute;left:4px;top:-30px;background:#E5484D;color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.warn{color:light-dark(#C62A2F,#ff8a8d);font-weight:700}
 .keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
 .key{background:var(--card);border-radius:14px;padding:16px}
 .key b{display:block;font-size:15px;font-weight:600;margin-bottom:6px;color:var(--blueT)}
@@ -208,6 +225,22 @@ details dd{margin:0;color:var(--sub)}
       <div class="cap">완성 화면: 강의 슬라이드 위에 강연자 모습을 함께 담아 제작합니다.</div>
     </figure>
   </div>
+</section>
+
+<section class="panel must" id="must">
+  <span class="badge">필수</span>
+  <div class="head">
+    <h2>반드시 지켜 주세요</h2>
+    <p>지난 회차 편집에서 시간이 가장 많이 걸렸던 부분입니다. 아래 6가지는 <b>예외 없이</b> 지켜 주시기 바랍니다.</p>
+  </div>
+  <ol class="rules">
+    <li><b>PPT 오른쪽 아래는 비워 두기</b><p>강연자와 이름표가 들어갈 만큼 오른쪽 아래를 비워 주세요. <b>도표·수치·출처는 그 영역 밖</b>에 배치해 주세요.</p><small>여기에 내용이 있으면 장표마다 글상자와 도표를 옮기는 편집이 생깁니다.</small></li>
+    <li><b>마이크는 화면 오른쪽 바깥에</b><p>녹화 화면을 <b>보는 사람 기준 오른쪽</b>, 강연자 바깥에 두세요. 촬영 전 마이크가 <b>얼굴과 손을 가리지 않는지</b> 확인해 주세요.</p><small>왼쪽 마이크는 슬라이드 쪽으로 들어와, 합성 때 마이크와 강연자 경계를 따로 손봐야 합니다.</small></li>
+    <li><b>촬영 안내·카운트는 본문 전에 끝내기</b><p>촬영 시작 안내나 카운트를 마친 뒤 <b>잠깐 쉬고</b> 본문을 시작해 주세요.</p><small>안내와 본문이 붙어 있으면 편집에서 본문 시작점을 따로 찾아야 합니다.</small></li>
+    <li><b>장표 넘기기 전 “다음 페이지 보시죠”</b><p>현재 장표 설명을 마친 뒤 <b>“다음 페이지 보시죠”</b>라고 말하고, 장표를 넘겨 화면이 바뀐 뒤 다음 설명을 시작해 주세요.</p><small>이 한마디가 카메라 영상과 PPT 화면녹화를 맞추는 기준이 됩니다.</small></li>
+    <li><b>또박또박, 진행 멘트는 줄이기</b><p>강의 중 내용과 무관한 진행 멘트는 줄이고, <b>학교명·전형명·수치와 문장 끝</b>을 또박또박 말씀해 주세요.</p><small>자막과 편집 정확도가 올라갑니다.</small></li>
+    <li><b>원본 3가지 함께 전달</b><p><b>카메라 원본 · PPT 화면녹화 원본 · 편집 가능한 PPT 파일</b>을 회차마다 함께 보내 주세요.</p><small>카메라와 PPT 싱크는 편집 과정에서 맞춥니다.</small></li>
+  </ol>
 </section>
 
 <section class="panel" id="flow">
@@ -338,9 +371,9 @@ details dd{margin:0;color:var(--sub)}
   <div class="flowline"><span>휴대폰 촬영</span><em>→</em><span>초록 배경 지우기</span><em>→</em><span>강연자 모습만 따내기</span><em>→</em><span class="on">슬라이드 오른쪽 아래에 배치</span></div>
   <div class="figs">
     <figure>
-      <div class="tag"><i>1</i>이렇게 찍어 주세요</div>
-      <img src="img/shot-frame.jpg" alt="초록 배경 앞에 강연자가 앉아 상반신이 담긴 촬영 화면 예시" loading="lazy">
-      <div class="cap">초록 배경이 화면 전체를 채우고, 머리 위에 여유를 두고 상반신이 담기도록 찍어 주세요.</div>
+      <div class="tag"><i>1</i>촬영 화면 예시</div>
+      <div class="ph"><img src="img/shot-frame.jpg" alt="초록 배경 앞에 강연자가 앉아 상반신이 담긴 촬영 화면 예시. 화면 왼쪽의 마이크는 잘못된 위치로 표시됨" loading="lazy"><div class="bad" aria-hidden="true"><span>✕ 마이크 위치 잘못됨</span></div></div>
+      <div class="cap">초록 배경이 화면 전체를 채우고, 머리 위에 여유를 두고 상반신이 담기도록 찍어 주세요. <span class="warn">단, 사진처럼 마이크가 화면 왼쪽에 오면 안 됩니다. 마이크는 화면 오른쪽 바깥에 두세요.</span></div>
     </figure>
     <figure>
       <div class="tag"><i>2</i>이렇게 완성됩니다</div>
@@ -360,11 +393,22 @@ details dd{margin:0;color:var(--sub)}
   <div class="head">
     <h2>촬영 후 전달 파일</h2>
   </div>
-  <div class="grid1">
+  <p class="alert" style="margin:0 0 14px"><b>아래 3가지를 회차마다 함께 보내 주세요.</b> 하나라도 빠지면 편집을 시작할 수 없습니다.</p>
+  <div class="grid3">
     <div class="fc on">
       <div class="ic"><svg viewBox="0 0 20 20"><rect x="2" y="5" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 9l4-2.5v7L14 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
-      <b>카메라 영상</b><span>VOD 속 강연자 모습 및 숏폼에 사용됩니다.</span>
+      <b>카메라 원본</b><span>VOD 속 강연자 모습 및 숏폼에 사용됩니다.</span>
       <div class="chips"><em class="chip">강의 당일</em><em class="chip">휴대폰 원본</em></div>
+    </div>
+    <div class="fc on">
+      <div class="ic"><svg viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 17h6M10 14v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="8.5" r="2" fill="currentColor"/></svg></div>
+      <b>PPT 화면녹화 원본</b><span>강의 중 화면에 띄운 슬라이드를 녹화한 영상입니다.</span>
+      <div class="chips"><em class="chip">강의 당일</em><em class="chip">녹화 원본</em></div>
+    </div>
+    <div class="fc on">
+      <div class="ic"><svg viewBox="0 0 20 20"><path d="M5 2h7l4 4v12H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 2v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+      <b>편집 가능한 PPT 파일</b><span>PDF·이미지가 아닌, 글자와 도표를 고칠 수 있는 원본 파일입니다.</span>
+      <div class="chips"><em class="chip">PPTX</em><em class="chip">원본 파일</em></div>
     </div>
   </div>
   <div class="note">
@@ -398,6 +442,7 @@ details dd{margin:0;color:var(--sub)}
         <li><label><input type="checkbox"><span>창문을 등지지 않는 자리</span></label></li>
         <li><label><input type="checkbox"><span>바퀴 없는 고정 의자</span></label></li>
         <li><label><input type="checkbox"><span>그린스크린 주름 없이, 몸과 1m</span></label></li>
+        <li><label><input type="checkbox"><span>마이크는 화면 오른쪽 바깥 (얼굴·손 가리지 않게)</span></label></li>
       </ul>
     </div>
     <div class="grp">
@@ -411,7 +456,9 @@ details dd{margin:0;color:var(--sub)}
     <div class="grp">
       <h3>발표 자료·리허설 <small></small></h3>
       <ul class="ck">
-        <li><label><input type="checkbox"><span>PPT 오른쪽 아래 모서리 여백 확보</span></label></li>
+        <li><label><input type="checkbox"><span>PPT 오른쪽 아래 강연자 자리 비우기</span></label></li>
+        <li><label><input type="checkbox"><span>도표·수치·출처는 오른쪽 아래 밖에 배치</span></label></li>
+        <li><label><input type="checkbox"><span>편집 가능한 PPT 파일로 준비</span></label></li>
         <li><label><input type="checkbox"><span>리허설 영상·발표 자료 함께 전달 (D-7)</span></label></li>
       </ul>
     </div>
@@ -489,6 +536,7 @@ details dd{margin:0;color:var(--sub)}
     <li><b>수강생 입장</b><span>강의 10분 전 · 담당자가 대기실을 열고 대기 화면을 띄워 입장을 받습니다</span></li>
     <li><b>강의 시작</b><span>정각 · 담당자가 대기 화면 공유를 끄면, 바로 발표 자료를 화면 공유하며 시작해 주세요</span></li>
   </ol>
+  <p class="alert"><b>강의 중에는 꼭 지켜 주세요.</b> 촬영 안내·카운트가 끝나면 잠깐 쉬고 본문을 시작하고, 장표를 넘기기 전에는 <b>“다음 페이지 보시죠”</b>라고 말한 뒤 넘겨 주세요. 학교명·전형명·수치와 문장 끝은 또박또박 말씀해 주세요.</p>
 </section>
 
 <section class="panel">
@@ -501,7 +549,7 @@ details dd{margin:0;color:var(--sub)}
 </div>
 <script>
 {
-  const KEY='ch_vod_guide_v5';
+  const KEY='ch_vod_guide_v6';
   let c={};
   try{c=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}};
