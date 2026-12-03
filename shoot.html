@@ -110,6 +110,13 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0;font-weight:600;lette
 .figs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .figs figure{margin:0;background:var(--card);border-radius:16px;padding:18px}
 .figs svg{width:100%;height:auto;display:block}
+.figs img{width:100%;height:auto;display:block;border-radius:10px}
+.figs .tag{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;margin-bottom:12px}
+.figs .tag i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px}
+.flowline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;font-size:15px;font-weight:600}
+.flowline span{background:var(--card);border-radius:999px;padding:6px 14px}
+.flowline span.on{background:var(--blue);color:#fff}
+.flowline em{font-style:normal;color:var(--mute)}
 .keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
 .key{background:var(--card);border-radius:14px;padding:16px}
 .key b{display:block;font-size:15px;font-weight:600;margin-bottom:6px;color:var(--blueT)}
@@ -320,6 +327,32 @@ details dd{margin:0;color:var(--sub)}
     <div class="key"><b>시선</b><span>줌 화면을 보며 진행<br>렌즈 응시 불필요</span></div>
     <div class="key"><b>조명</b><span>얼굴 앞 1개<br>휴대폰 반대편에 배치</span></div>
     <div class="key"><b>음향</b><span>핀마이크를<br>가슴 중앙에 부착</span></div>
+  </div>
+</section>
+
+<section class="panel" id="frame">
+  <div class="head">
+    <h2>촬영 구도와 완성본</h2>
+    <p>촬영해 주신 영상은 편집 단계에서 초록 배경을 지우고 <b>강연자 모습만 따내어(누끼)</b>, 강의 슬라이드 오른쪽 아래에 얹어 완성합니다. 아래 예시처럼 찍어 주시면 됩니다.</p>
+  </div>
+  <div class="flowline"><span>휴대폰 촬영</span><em>→</em><span>초록 배경 지우기</span><em>→</em><span>강연자 모습만 따내기</span><em>→</em><span class="on">슬라이드 오른쪽 아래에 배치</span></div>
+  <div class="figs">
+    <figure>
+      <div class="tag"><i>1</i>이렇게 찍어 주세요</div>
+      <img src="img/shot-frame.jpg" alt="초록 배경 앞에 강연자가 앉아 상반신이 담긴 촬영 화면 예시" loading="lazy">
+      <div class="cap">초록 배경이 화면 전체를 채우고, 머리 위에 여유를 두고 상반신이 담기도록 찍어 주세요.</div>
+    </figure>
+    <figure>
+      <div class="tag"><i>2</i>이렇게 완성됩니다</div>
+      <img src="img/final-vod.jpg" alt="강의 슬라이드 오른쪽 아래에 배경을 지운 강연자 모습과 이름 띠, 자막이 들어간 완성 화면" loading="lazy">
+      <div class="cap">배경을 지운 강연자 모습을 슬라이드 오른쪽 아래에 배치하고, 이름·강의명 띠와 자막을 함께 넣습니다.</div>
+    </figure>
+  </div>
+  <div class="grid4" style="margin-top:12px">
+    <div class="eq"><b>배경은 전부 초록색</b><span>인물 주변에 초록이 아닌 부분이 보이면 깔끔하게 따내기 어렵습니다.</span></div>
+    <div class="eq"><b>초록·연두색 옷 피하기</b><span>배경과 같은 색은 함께 지워져 몸이 비어 보입니다.</span></div>
+    <div class="eq"><b>머리·어깨가 잘리지 않게</b><span>머리 위 여유를 두고, 양쪽 어깨가 화면 안에 들어오게 해 주세요.</span></div>
+    <div class="eq"><b>슬라이드 오른쪽 아래 비우기</b><span>강연자 모습이 들어갈 자리이므로 글자·그림을 두지 말아 주세요.</span></div>
   </div>
 </section>
 
