@@ -129,7 +129,7 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0;font-weight:600;lette
 .rules p{margin:0;font-size:15px;line-height:1.55}
 .rules small{display:block;font-size:13.5px;color:var(--mute);line-height:1.5;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
 @media(max-width:900px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:680px){.rules{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){#move .grid4{grid-template-columns:minmax(0,1fr)!important}.rules{grid-template-columns:minmax(0,1fr)}}
 .ph{position:relative}
 .ph .bad{position:absolute;left:1%;top:36%;width:40%;height:62%;border:3px dashed #E5484D;border-radius:8px}
 .ph .bad span{position:absolute;left:4px;top:-30px;background:#E5484D;color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:3px 8px;white-space:nowrap}
@@ -231,11 +231,9 @@ details dd{margin:0;color:var(--sub)}
   <span class="badge">필수</span>
   <div class="head">
     <h2>반드시 지켜 주세요</h2>
-    <p>지난 회차 편집에서 시간이 가장 많이 걸렸던 부분입니다. 아래 6가지는 <b>예외 없이</b> 지켜 주시기 바랍니다.</p>
+    <p>지난 회차 편집에서 시간이 가장 많이 걸렸던 부분입니다. 아래 4가지는 <b>예외 없이</b> 지켜 주시기 바랍니다.</p>
   </div>
   <ol class="rules">
-    <li><b>PPT 오른쪽 아래는 비워 두기</b><p>강연자와 이름표가 들어갈 만큼 오른쪽 아래를 비워 주세요. <b>도표·수치·출처는 그 영역 밖</b>에 배치해 주세요.</p><small>여기에 내용이 있으면 장표마다 글상자와 도표를 옮기는 편집이 생깁니다.</small></li>
-    <li><b>마이크는 화면 오른쪽 바깥에</b><p>녹화 화면을 <b>보는 사람 기준 오른쪽</b>, 강연자 바깥에 두세요. 촬영 전 마이크가 <b>얼굴과 손을 가리지 않는지</b> 확인해 주세요.</p><small>왼쪽 마이크는 슬라이드 쪽으로 들어와, 합성 때 마이크와 강연자 경계를 따로 손봐야 합니다.</small></li>
     <li><b>촬영 안내·카운트는 본문 전에 끝내기</b><p>촬영 시작 안내나 카운트를 마친 뒤 <b>잠깐 쉬고</b> 본문을 시작해 주세요.</p><small>안내와 본문이 붙어 있으면 편집에서 본문 시작점을 따로 찾아야 합니다.</small></li>
     <li><b>장표 넘기기 전 “다음 페이지 보시죠”</b><p>현재 장표 설명을 마친 뒤 <b>“다음 페이지 보시죠”</b>라고 말하고, 장표를 넘겨 화면이 바뀐 뒤 다음 설명을 시작해 주세요.</p><small>이 한마디가 카메라 영상과 PPT 화면녹화를 맞추는 기준이 됩니다.</small></li>
     <li><b>또박또박, 진행 멘트는 줄이기</b><p>강의 중 내용과 무관한 진행 멘트는 줄이고, <b>학교명·전형명·수치와 문장 끝</b>을 또박또박 말씀해 주세요.</p><small>자막과 편집 정확도가 올라갑니다.</small></li>
@@ -371,9 +369,9 @@ details dd{margin:0;color:var(--sub)}
   <div class="flowline"><span>휴대폰 촬영</span><em>→</em><span>초록 배경 지우기</span><em>→</em><span>강연자 모습만 따내기</span><em>→</em><span class="on">슬라이드 오른쪽 아래에 배치</span></div>
   <div class="figs">
     <figure>
-      <div class="tag"><i>1</i>촬영 화면 예시</div>
-      <div class="ph"><img src="img/shot-frame.jpg" alt="초록 배경 앞에 강연자가 앉아 상반신이 담긴 촬영 화면 예시. 화면 왼쪽의 마이크는 잘못된 위치로 표시됨" loading="lazy"><div class="bad" aria-hidden="true"><span>✕ 마이크 위치 잘못됨</span></div></div>
-      <div class="cap">초록 배경이 화면 전체를 채우고, 머리 위에 여유를 두고 상반신이 담기도록 찍어 주세요. <span class="warn">단, 사진처럼 마이크가 화면 왼쪽에 오면 안 됩니다. 마이크는 화면 오른쪽 바깥에 두세요.</span></div>
+      <div class="tag"><i>1</i>이렇게 찍어 주세요</div>
+      <img src="img/shot-frame.jpg" alt="초록 배경 앞에 강연자가 앉아 상반신이 담긴 촬영 화면 예시" loading="lazy">
+      <div class="cap">초록 배경이 화면 전체를 채우고, 머리 위에 여유를 두고 상반신이 담기도록 찍어 주세요. <span class="warn">강의 중에도 머리와 손이 이 화면 밖으로 나가지 않게 해 주세요.</span></div>
     </figure>
     <figure>
       <div class="tag"><i>2</i>이렇게 완성됩니다</div>
@@ -386,6 +384,19 @@ details dd{margin:0;color:var(--sub)}
     <div class="eq"><b>초록·연두색 옷 피하기</b><span>배경과 같은 색은 함께 지워져 몸이 비어 보입니다.</span></div>
     <div class="eq"><b>머리·어깨가 잘리지 않게</b><span>머리 위 여유를 두고, 양쪽 어깨가 화면 안에 들어오게 해 주세요.</span></div>
     <div class="eq"><b>슬라이드 오른쪽 아래 비우기</b><span>강연자 모습이 들어갈 자리이므로 글자·그림을 두지 말아 주세요.</span></div>
+  </div>
+</section>
+
+<section class="panel must" id="move">
+  <span class="badge">필수</span>
+  <div class="head">
+    <h2>카메라 화면 밖으로 벗어나지 않기</h2>
+    <p>강연자 모습은 위 완성본처럼 따내어 슬라이드에 얹습니다. 화면 밖으로 잘린 부분은 편집으로 되살릴 수 없습니다.</p>
+  </div>
+  <div class="grid4" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <div class="eq"><b>자연스러운 제스처는 괜찮아요</b><span>설명하며 손을 쓰는 정도의 움직임은 자연스럽습니다.</span></div>
+    <div class="eq"><b>큰 움직임은 피해 주세요</b><span>몸을 크게 기울이거나, 일어서거나, 자리를 옮기는 동작은 하지 말아 주세요.</span></div>
+    <div class="eq"><b>머리와 손은 항상 화면 안에</b><span>강의 내내 카메라 화면 밖으로 벗어나지 않게 해 주세요.</span></div>
   </div>
 </section>
 
@@ -442,7 +453,6 @@ details dd{margin:0;color:var(--sub)}
         <li><label><input type="checkbox"><span>창문을 등지지 않는 자리</span></label></li>
         <li><label><input type="checkbox"><span>바퀴 없는 고정 의자</span></label></li>
         <li><label><input type="checkbox"><span>그린스크린 주름 없이, 몸과 1m</span></label></li>
-        <li><label><input type="checkbox"><span>마이크는 화면 오른쪽 바깥 (얼굴·손 가리지 않게)</span></label></li>
       </ul>
     </div>
     <div class="grp">
@@ -536,7 +546,7 @@ details dd{margin:0;color:var(--sub)}
     <li><b>수강생 입장</b><span>강의 10분 전 · 담당자가 대기실을 열고 대기 화면을 띄워 입장을 받습니다</span></li>
     <li><b>강의 시작</b><span>정각 · 담당자가 대기 화면 공유를 끄면, 바로 발표 자료를 화면 공유하며 시작해 주세요</span></li>
   </ol>
-  <p class="alert"><b>강의 중에는 꼭 지켜 주세요.</b> 촬영 안내·카운트가 끝나면 잠깐 쉬고 본문을 시작하고, 장표를 넘기기 전에는 <b>“다음 페이지 보시죠”</b>라고 말한 뒤 넘겨 주세요. 학교명·전형명·수치와 문장 끝은 또박또박 말씀해 주세요.</p>
+  <p class="alert"><b>강의 중에는 꼭 지켜 주세요.</b> 촬영 안내·카운트가 끝나면 잠깐 쉬고 본문을 시작하고, 장표를 넘기기 전에는 <b>“다음 페이지 보시죠”</b>라고 말한 뒤 넘겨 주세요. 학교명·전형명·수치와 문장 끝은 또박또박 말씀해 주시고, <b>큰 동작 없이 카메라 화면 안에서</b> 진행해 주세요.</p>
 </section>
 
 <section class="panel">
