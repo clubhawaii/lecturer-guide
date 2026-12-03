@@ -134,8 +134,8 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0;font-weight:600;lette
 .rules b{font-size:18px;font-weight:700;line-height:1.35}
 .rules p{margin:0;font-size:15px;line-height:1.55}
 .rules small{display:block;font-size:13.5px;color:var(--mute);line-height:1.5;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
-@media(max-width:900px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:680px){#move .grid4{grid-template-columns:minmax(0,1fr)!important}.rules{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.rules[style]{grid-template-columns:repeat(2,minmax(0,1fr))!important}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.rules[style]{grid-template-columns:minmax(0,1fr)!important}#move .grid4{grid-template-columns:minmax(0,1fr)!important}.rules{grid-template-columns:minmax(0,1fr)}}
 .ph{position:relative}
 .ph .bad{position:absolute;left:1%;top:36%;width:40%;height:62%;border:3px dashed #E5484D;border-radius:8px}
 .ph .bad span{position:absolute;left:4px;top:-30px;background:#E5484D;color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:3px 8px;white-space:nowrap}
@@ -237,13 +237,12 @@ details dd{margin:0;color:var(--sub)}
   <span class="badge">필수</span>
   <div class="head">
     <h2>반드시 지켜 주세요</h2>
-    <p>지난 회차 편집에서 시간이 가장 많이 걸렸던 부분입니다. 아래 4가지는 <b>예외 없이</b> 지켜 주시기 바랍니다.</p>
   </div>
-  <ol class="rules">
-    <li><b>촬영 안내·카운트는 본문 전에 끝내기</b><p>촬영 시작 안내나 카운트를 마친 뒤 <b>잠깐 쉬고</b> 본문을 시작해 주세요.</p><small>안내와 본문이 붙어 있으면 편집에서 본문 시작점을 따로 찾아야 합니다.</small></li>
-    <li><b>장표 넘기기 전 “다음 페이지 보시죠”</b><p>현재 장표 설명을 마친 뒤 <b>“다음 페이지 보시죠”</b>라고 말하고, 장표를 넘겨 화면이 바뀐 뒤 다음 설명을 시작해 주세요.</p><small>이 한마디가 카메라 영상과 PPT 화면녹화를 맞추는 기준이 됩니다.</small></li>
-    <li><b>또박또박, 진행 멘트는 줄이기</b><p>강의 중 내용과 무관한 진행 멘트는 줄이고, <b>학교명·전형명·수치와 문장 끝</b>을 또박또박 말씀해 주세요.</p><small>자막과 편집 정확도가 올라갑니다.</small></li>
-    <li><b>원본 3가지 함께 전달</b><p><b>카메라 원본 · PPT 화면녹화 원본 · 편집 가능한 PPT 파일</b>을 회차마다 함께 보내 주세요.</p><small>카메라와 PPT 싱크는 편집 과정에서 맞춥니다.</small></li>
+  <ol class="rules" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <li><b>촬영 안내·카운트는 본문 전에 끝내기</b><p>촬영 시작 안내나 카운트를 마친 뒤 <b>잠깐 쉬고</b> 본문을 시작해 주세요.</p></li>
+    <li><b>장표 넘기기 전 “다음 페이지 보시죠”</b><p>현재 장표 설명을 마친 뒤 <b>“다음 페이지 보시죠”</b>라고 말하고, 장표를 넘겨 화면이 바뀐 뒤 다음 설명을 시작해 주세요.</p></li>
+    <li><b>또박또박, 진행 멘트는 줄이기</b><p>강의 중 내용과 무관한 진행 멘트는 줄이고, <b>학교명·전형명·수치와 문장 끝</b>을 또박또박 말씀해 주세요.</p></li>
+    <li><b>원본 3가지 함께 전달</b><p><b>카메라 원본 · PPT 화면녹화 원본 · 편집 가능한 PPT 파일</b>을 회차마다 함께 보내 주세요.</p></li>
   </ol>
 </section>
 
