@@ -220,6 +220,13 @@ details dd{margin:0;color:var(--sub)}
 .howbtn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .howto{margin-top:16px;border:2px solid var(--blue);border-radius:16px;padding:clamp(18px,3vw,28px)}
 .howto-h{margin-bottom:14px}.howto-h p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;background:var(--card);border-radius:999px;padding:5px;width:fit-content;max-width:100%;margin-bottom:20px}
+.tabs [role=tab]{font:inherit;font-size:15px;font-weight:600;border:0;background:none;color:var(--sub);border-radius:999px;padding:0 18px;min-height:40px;cursor:pointer}
+.tabs [role=tab][aria-selected=true]{background:var(--blue);color:#fff}
+.tabs [role=tab]:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pane-t{font-size:20px;font-weight:600;margin:0}
+.pane .head{margin-bottom:18px}
+#gear .howbtn{margin-top:16px}
 /* accordion */
 .acc-h{cursor:pointer}
 .acc-t{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px;border-radius:8px}
@@ -256,14 +263,11 @@ section.acc.closed .acc-b{display:none}
       <b class="toc-t">목차</b>
       <ol>
         <li><a href="#flow">촬영 일정</a></li>
-        <li><a href="#gear">장비 준비</a></li>
-        <li><a href="#install">장비 설치 방법</a></li>
+        <li><a href="#gear">장비 준비와 설치</a></li>
         <li><a href="#setup">촬영 세팅과 구도</a></li>
         <li class="m"><a href="#must">반드시 지켜 주세요</a></li>
+        <li><a href="#check">체크리스트</a></li>
         <li><a href="#files">촬영 후 전달 파일</a></li>
-        <li><a href="#prep">사전 준비 체크리스트</a></li>
-        <li><a href="#before">녹화 직전 체크리스트</a></li>
-        <li><a href="#order">당일 녹화 및 진행 순서</a></li>
       </ol>
     </nav>
   </div>
@@ -282,7 +286,7 @@ section.acc.closed .acc-b{display:none}
 
 <section class="panel" id="gear">
   <div class="head">
-    <h2>장비 준비</h2>
+    <h2>장비 준비와 설치</h2>
     <p>휴대폰 외 촬영 장비는 본사에서 대여해 드립니다.</p>
   </div>
   <div class="grid4">
@@ -294,12 +298,8 @@ section.acc.closed .acc-b{display:none}
   <div class="note">
     <p><b>대여 일정은 담당자(양유민PD)가 안내드립니다.</b> 세팅이 어려운 경우 담당자(양유민PD)와 협의 부탁드립니다.</p>
   </div>
-</section>
-
-<section class="panel inst" id="install">
-  <div class="head">
-    <h2>장비 설치 방법</h2>
-  </div>
+  <button type="button" class="howbtn" aria-controls="install" aria-expanded="false" data-l="설치 방법">설치 방법 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="howto inst" id="install" hidden>
 
   <h3>1. 무선 마이크</h3>
   <p class="lead2">마이크와 수신기는 이미 서로 연결되어 있습니다. 녹음 버튼은 따로 없고, 수신기를 휴대폰에 꽂기만 하면 마이크 소리가 들어갑니다.</p>
@@ -343,6 +343,7 @@ section.acc.closed .acc-b{display:none}
     <li><div class="pic"><img src="img/gs7.jpg" alt="초록 천을 가로봉에 걸고 집게로 고정한 모습" loading="lazy"></div><div class="tx"><span class="no">6</span><p><b>초록 천</b>을 가로봉에 걸고 <b>집게 4개</b>로 집어 고정합니다. 천에 <b>주름이 없도록</b> 아래로 당겨 펴 주세요.</p></div></li>
   </ol>
 
+  </div>
 </section>
 
 <section class="panel" id="setup">
@@ -436,6 +437,130 @@ section.acc.closed .acc-b{display:none}
   </ol>
 </section>
 
+<section class="panel" id="check">
+  <div class="head">
+    <h2>체크리스트</h2>
+    <p>체크한 내용은 이 기기에 저장됩니다.</p>
+  </div>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-prep" aria-controls="prep" aria-selected="true">사전 준비</button>
+    <button type="button" role="tab" id="tab-before" aria-controls="before" aria-selected="false" tabindex="-1">녹화 직전·당일 순서</button>
+  </div>
+  <div class="cl pane" id="prep" role="tabpanel" aria-labelledby="tab-prep">
+  <div class="head">
+    <div><h3 class="pane-t">사전 준비 체크리스트</h3>
+      <div class="prog"><strong class="pct">0 / 0</strong><div class="track"><div class="fill"></div></div><button type="button" class="reset">초기화</button></div>
+    </div>
+    <p>D-7 리허설 전까지 준비해 주세요.</p>
+  </div>
+  <div class="groups">
+    <div class="grp">
+      <h3>장비 <small></small></h3>
+      <ul class="ck">
+        <li><label><input type="checkbox"><span>휴대폰 삼각대 (눈높이까지)</span></label></li>
+        <li><label><input type="checkbox"><span>휴대폰 충전기 + 긴 케이블</span></label></li>
+        <li><label><input type="checkbox"><span>무선 마이크 · 전날 충전</span></label></li>
+        <li><label><input type="checkbox"><span>LED 조명 1개</span></label></li>
+        <li><label><input type="checkbox"><span>그린스크린 + 스탠드</span></label></li>
+      </ul>
+    </div>
+    <div class="grp">
+      <h3>촬영 위치 <small></small></h3>
+      <ul class="ck">
+        <li><label><input type="checkbox"><span>휴대폰은 왼쪽 앞 30°, 눈높이</span></label></li>
+        <li><label><input type="checkbox"><span>창문을 등지지 않는 자리</span></label></li>
+        <li><label><input type="checkbox"><span>바퀴 없는 고정 의자</span></label></li>
+        <li><label><input type="checkbox"><span>그린스크린 주름 없이, 몸과 1m</span></label></li>
+      </ul>
+    </div>
+    <div class="grp">
+      <h3>복장 <small></small></h3>
+      <ul class="ck">
+        <li><label><input type="checkbox"><span>줄무늬·반짝이 소재 피하기</span></label></li>
+        <li><label><input type="checkbox"><span>소리 나는 액세서리 제외</span></label></li>
+        <li><label><input type="checkbox"><span>초록·연두색 의상 피하기</span></label></li>
+      </ul>
+    </div>
+    <div class="grp">
+      <h3>발표 자료·리허설 <small></small></h3>
+      <ul class="ck">
+        <li><label><input type="checkbox"><span>PPT 오른쪽 아래 강연자 자리 비우기</span></label></li>
+        <li><label><input type="checkbox"><span>도표·수치·출처는 오른쪽 아래 밖에 배치</span></label></li>
+        <li><label><input type="checkbox"><span>발표용 PPT 자료를 편집 가능한 상태로 준비</span></label></li>
+        <li><label><input type="checkbox"><span>리허설 영상·발표 자료 함께 전달 (D-7)</span></label></li>
+      </ul>
+    </div>
+  </div>
+  </div>
+  <div class="cl pane" id="before" role="tabpanel" aria-labelledby="tab-before" hidden>
+  <div class="head">
+    <div><h3 class="pane-t">녹화 직전 체크리스트</h3>
+      <div class="prog"><strong class="pct">0 / 0</strong><div class="track"><div class="fill"></div></div><button type="button" class="reset">초기화</button></div>
+    </div>
+    <p>강의 당일 30분 전에 확인해 주세요.</p>
+  </div>
+  <div class="groups">
+    <div class="grp">
+      <h3>휴대폰 <small></small></h3>
+      <ul class="ck">
+        <li><label><input type="checkbox"><span>렌즈 닦기</span></label></li>
+        <li><label><input type="checkbox"><span>4K · 30fps, HDR 해제</span></label></li>
+        <li><label><input type="checkbox"><span>가로 · 1x 렌즈</span></label></li>
+        <li><label><input type="checkbox"><span>저장 공간 30GB 이상</span></label></li>
+        <li><label><input type="checkbox"><span>비행기 모드 + 충전기 연결</span></label></li>
+        <li><label><input type="checkbox"><span>머리 위 여유, 가슴까지 화면에 담기</span></label></li>
+        <li><label><input type="checkbox"><span>얼굴을 길게 눌러 초점·노출 고정</span></label></li>
+      </ul>
+      <details>
+        <summary>기종별 4K·HDR 설정 방법</summary>
+        <dl>
+          <dt>아이폰</dt><dd>설정 → 카메라 → 비디오 녹화 → 4K 30fps, HDR 비디오 해제</dd>
+          <dt>갤럭시</dt><dd>카메라 → 동영상 → 해상도 UHD 30, 설정 → 고급 동영상 옵션 → HDR10+ 해제</dd>
+        </dl>
+      </details>
+    </div>
+    <div class="grp">
+      <h3>음향 <small></small></h3>
+      <ul class="ck">
+        <li><label><input type="checkbox"><span>참가자 음성은 이어폰으로 청취</span></label></li>
+        <li><label><input type="checkbox"><span>10초 테스트 녹화 후 소리 확인</span></label></li>
+        <li><label><input type="checkbox"><span>수신기 불빛 초록색 · 스위치 L</span></label></li>
+        <li><label><input type="checkbox"><span>마이크 가슴 중앙에 부착</span></label></li>
+        <li><label><input type="checkbox"><span>머리카락·옷이 마이크에 닿지 않음</span></label></li>
+        <li><label><input type="checkbox"><span>영상·소리 틀 예정이면 공유 시 ‘소리 공유’ 체크</span></label></li>
+      </ul>
+    </div>
+    <div class="grp">
+      <h3>공간·조명 <small></small></h3>
+      <ul class="ck">
+        <li><label><input type="checkbox"><span>에어컨·선풍기 끄고 문 닫기</span></label></li>
+        <li><label><input type="checkbox"><span>학원 전화 무음, 「녹화 중」 안내 부착</span></label></li>
+        <li><label><input type="checkbox"><span>조명 켜기</span></label></li>
+        <li><label><input type="checkbox"><span>화면 속 배경 전체가 초록색</span></label></li>
+      </ul>
+    </div>
+    <div class="grp">
+      <h3>노트북 <small></small></h3>
+      <ul class="ck">
+        <li><label><input type="checkbox"><span>전원·인터넷 연결</span></label></li>
+        <li><label><input type="checkbox"><span>카카오톡 PC 등 알림 끄기</span></label></li>
+        <li><label><input type="checkbox"><span>발표 자료 슬라이드쇼 준비</span></label></li>
+      </ul>
+    </div>
+  </div>
+  <h3 class="sub3" style="font-size:18px;margin-top:32px">당일 녹화 및 진행 순서</h3>
+  <p style="margin:-6px 0 12px;color:var(--mute);font-size:15px">쉬는 시간에도 녹화 상태를 그대로 유지해 주세요.</p>
+  <ol class="order three">
+    <li><b>세팅 및 테스트</b><span>강의 30분 전 ~ 10분 전 · 줌에 접속해 담당자와 함께 세팅과 테스트 진행</span></li>
+    <li><b>마이크·수신기 확인</b><span>수신기가 휴대폰에 꽂혀 있고 불빛이 초록색인지 확인</span></li>
+    <li><b>휴대폰 녹화 시작</b><span>녹화 시간이 흐르는지 확인</span></li>
+    <li class="on"><b>휴대폰을 보고 박수 한 번</b><span>줌 녹화 시작 후 진행 · 영상 싱크 기준</span></li>
+    <li><b>수강생 입장</b><span>강의 10분 전 · 담당자가 대기실을 열고 대기 화면을 띄워 입장을 받습니다</span></li>
+    <li><b>강의 시작</b><span>정각 · 담당자가 대기 화면 공유를 끄면, 바로 발표 자료를 화면 공유하며 시작해 주세요</span></li>
+  </ol>
+  </div>
+</section>
+
 <section class="panel" id="files">
   <div class="head">
     <h2>촬영 후 전달 파일</h2>
@@ -454,7 +579,7 @@ section.acc.closed .acc-b{display:none}
     <div class="fc opt">
       <div class="ic"><svg viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 17h6M10 14v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="8.5" r="2" fill="currentColor"/></svg></div>
       <b>PPT 화면녹화 원본</b><span>클럽하와이 직원과 함께 진행하는 강의는 별도의 PPT 화면 녹화본 제출이 필요하지 않습니다.</span>
-      <button type="button" class="howbtn" aria-controls="screen" aria-expanded="false">녹화 방법 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="howbtn" aria-controls="screen" aria-expanded="false" data-l="녹화 방법">녹화 방법 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="chips"><em class="chip">강의 당일</em><em class="chip">녹화 원본</em></div>
     </div>
   </div>
@@ -548,126 +673,6 @@ section.acc.closed .acc-b{display:none}
 </div>
 </section>
 
-<section class="panel cl" id="prep">
-  <div class="head">
-    <div><h2>사전 준비 체크리스트</h2>
-      <div class="prog"><strong class="pct">0 / 0</strong><div class="track"><div class="fill"></div></div><button type="button" class="reset">초기화</button></div>
-    </div>
-    <p>D-7 리허설 전까지 준비해 주세요.</p>
-  </div>
-  <div class="groups">
-    <div class="grp">
-      <h3>장비 <small></small></h3>
-      <ul class="ck">
-        <li><label><input type="checkbox"><span>휴대폰 삼각대 (눈높이까지)</span></label></li>
-        <li><label><input type="checkbox"><span>휴대폰 충전기 + 긴 케이블</span></label></li>
-        <li><label><input type="checkbox"><span>무선 마이크 · 전날 충전</span></label></li>
-        <li><label><input type="checkbox"><span>LED 조명 1개</span></label></li>
-        <li><label><input type="checkbox"><span>그린스크린 + 스탠드</span></label></li>
-      </ul>
-    </div>
-    <div class="grp">
-      <h3>촬영 위치 <small></small></h3>
-      <ul class="ck">
-        <li><label><input type="checkbox"><span>휴대폰은 왼쪽 앞 30°, 눈높이</span></label></li>
-        <li><label><input type="checkbox"><span>창문을 등지지 않는 자리</span></label></li>
-        <li><label><input type="checkbox"><span>바퀴 없는 고정 의자</span></label></li>
-        <li><label><input type="checkbox"><span>그린스크린 주름 없이, 몸과 1m</span></label></li>
-      </ul>
-    </div>
-    <div class="grp">
-      <h3>복장 <small></small></h3>
-      <ul class="ck">
-        <li><label><input type="checkbox"><span>줄무늬·반짝이 소재 피하기</span></label></li>
-        <li><label><input type="checkbox"><span>소리 나는 액세서리 제외</span></label></li>
-        <li><label><input type="checkbox"><span>초록·연두색 의상 피하기</span></label></li>
-      </ul>
-    </div>
-    <div class="grp">
-      <h3>발표 자료·리허설 <small></small></h3>
-      <ul class="ck">
-        <li><label><input type="checkbox"><span>PPT 오른쪽 아래 강연자 자리 비우기</span></label></li>
-        <li><label><input type="checkbox"><span>도표·수치·출처는 오른쪽 아래 밖에 배치</span></label></li>
-        <li><label><input type="checkbox"><span>발표용 PPT 자료를 편집 가능한 상태로 준비</span></label></li>
-        <li><label><input type="checkbox"><span>리허설 영상·발표 자료 함께 전달 (D-7)</span></label></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="panel cl" id="before">
-  <div class="head">
-    <div><h2>녹화 직전 체크리스트</h2>
-      <div class="prog"><strong class="pct">0 / 0</strong><div class="track"><div class="fill"></div></div><button type="button" class="reset">초기화</button></div>
-    </div>
-    <p>강의 당일 30분 전에 확인해 주세요.</p>
-  </div>
-  <div class="groups">
-    <div class="grp">
-      <h3>휴대폰 <small></small></h3>
-      <ul class="ck">
-        <li><label><input type="checkbox"><span>렌즈 닦기</span></label></li>
-        <li><label><input type="checkbox"><span>4K · 30fps, HDR 해제</span></label></li>
-        <li><label><input type="checkbox"><span>가로 · 1x 렌즈</span></label></li>
-        <li><label><input type="checkbox"><span>저장 공간 30GB 이상</span></label></li>
-        <li><label><input type="checkbox"><span>비행기 모드 + 충전기 연결</span></label></li>
-        <li><label><input type="checkbox"><span>머리 위 여유, 가슴까지 화면에 담기</span></label></li>
-        <li><label><input type="checkbox"><span>얼굴을 길게 눌러 초점·노출 고정</span></label></li>
-      </ul>
-      <details>
-        <summary>기종별 4K·HDR 설정 방법</summary>
-        <dl>
-          <dt>아이폰</dt><dd>설정 → 카메라 → 비디오 녹화 → 4K 30fps, HDR 비디오 해제</dd>
-          <dt>갤럭시</dt><dd>카메라 → 동영상 → 해상도 UHD 30, 설정 → 고급 동영상 옵션 → HDR10+ 해제</dd>
-        </dl>
-      </details>
-    </div>
-    <div class="grp">
-      <h3>음향 <small></small></h3>
-      <ul class="ck">
-        <li><label><input type="checkbox"><span>참가자 음성은 이어폰으로 청취</span></label></li>
-        <li><label><input type="checkbox"><span>10초 테스트 녹화 후 소리 확인</span></label></li>
-        <li><label><input type="checkbox"><span>수신기 불빛 초록색 · 스위치 L</span></label></li>
-        <li><label><input type="checkbox"><span>마이크 가슴 중앙에 부착</span></label></li>
-        <li><label><input type="checkbox"><span>머리카락·옷이 마이크에 닿지 않음</span></label></li>
-        <li><label><input type="checkbox"><span>영상·소리 틀 예정이면 공유 시 ‘소리 공유’ 체크</span></label></li>
-      </ul>
-    </div>
-    <div class="grp">
-      <h3>공간·조명 <small></small></h3>
-      <ul class="ck">
-        <li><label><input type="checkbox"><span>에어컨·선풍기 끄고 문 닫기</span></label></li>
-        <li><label><input type="checkbox"><span>학원 전화 무음, 「녹화 중」 안내 부착</span></label></li>
-        <li><label><input type="checkbox"><span>조명 켜기</span></label></li>
-        <li><label><input type="checkbox"><span>화면 속 배경 전체가 초록색</span></label></li>
-      </ul>
-    </div>
-    <div class="grp">
-      <h3>노트북 <small></small></h3>
-      <ul class="ck">
-        <li><label><input type="checkbox"><span>전원·인터넷 연결</span></label></li>
-        <li><label><input type="checkbox"><span>카카오톡 PC 등 알림 끄기</span></label></li>
-        <li><label><input type="checkbox"><span>발표 자료 슬라이드쇼 준비</span></label></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="panel" id="order">
-  <div class="head">
-    <h2>당일 녹화 및 진행 순서</h2>
-    <p>쉬는 시간에도 녹화 상태를 그대로 유지해 주세요.</p>
-  </div>
-  <ol class="order three">
-    <li><b>세팅 및 테스트</b><span>강의 30분 전 ~ 10분 전 · 줌에 접속해 담당자와 함께 세팅과 테스트 진행</span></li>
-    <li><b>마이크·수신기 확인</b><span>수신기가 휴대폰에 꽂혀 있고 불빛이 초록색인지 확인</span></li>
-    <li><b>휴대폰 녹화 시작</b><span>녹화 시간이 흐르는지 확인</span></li>
-    <li class="on"><b>휴대폰을 보고 박수 한 번</b><span>줌 녹화 시작 후 진행 · 영상 싱크 기준</span></li>
-    <li><b>수강생 입장</b><span>강의 10분 전 · 담당자가 대기실을 열고 대기 화면을 띄워 입장을 받습니다</span></li>
-    <li><b>강의 시작</b><span>정각 · 담당자가 대기 화면 공유를 끄면, 바로 발표 자료를 화면 공유하며 시작해 주세요</span></li>
-  </ol>
-</section>
-
 <section class="panel">
   <div class="foot">
     <div><b>문의 · 클럽하와이 양유민PD</b><br><span>업로드 링크는 별도로 전달드립니다.</span></div>
@@ -682,7 +687,7 @@ section.acc.closed .acc-b{display:none}
   let c={};
   try{c=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}};
-  document.querySelectorAll('section.cl').forEach(sec=>{
+  document.querySelectorAll('.cl').forEach(sec=>{
     const boxes=[...sec.querySelectorAll('.ck input')];
     boxes.forEach((b,i)=>{b.id=sec.id+'-'+i;if(c[b.id])b.checked=true;b.closest('label').classList.toggle('on',b.checked)});
     const update=()=>{
@@ -727,13 +732,24 @@ section.acc.closed .acc-b{display:none}
     head.addEventListener('click',e=>{if(e.target.closest('button,a,input,label'))return;set(sec,sec.classList.contains('closed'));sync()});
   });
   allBtn.addEventListener('click',()=>{const open=secs.some(s=>s.classList.contains('closed'));secs.forEach(s=>set(s,open));sync()});
-  const openHash=()=>{const el=location.hash&&document.getElementById(location.hash.slice(1));const t=el&&el.closest('section.acc');if(t){set(t,true);sync();el.scrollIntoView()}};
-  const hb=document.querySelector('.howbtn'),ht=document.getElementById('screen');
-  const how=o=>{ht.hidden=!o;hb.setAttribute('aria-expanded',o);hb.firstChild.textContent=o?'녹화 방법 닫기 ':'녹화 방법 보기 '};
-  hb.addEventListener('click',()=>{const o=ht.hidden;how(o);if(o)ht.scrollIntoView({behavior:'smooth',block:'start'})});
-  window.addEventListener('hashchange',openHash);
-  document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();if(t.classList.contains('acc')){set(t,true);sync()}history.replaceState(null,'',a.getAttribute('href'));t.scrollIntoView({behavior:'smooth',block:'start'})}));
-  if(location.hash==='#screen'){set(document.getElementById('files'),true);sync();how(true);ht.scrollIntoView()}else openHash();
+  // 녹화·설치 방법 펼치기 버튼
+  const how=(btn,o)=>{const t=document.getElementById(btn.getAttribute('aria-controls'));t.hidden=!o;btn.setAttribute('aria-expanded',o);btn.firstChild.textContent=btn.dataset.l+(o?' 닫기 ':' 보기 ')};
+  const hbs=[...document.querySelectorAll('.howbtn')];
+  hbs.forEach(btn=>btn.addEventListener('click',()=>{const t=document.getElementById(btn.getAttribute('aria-controls'));const o=t.hidden;how(btn,o);if(o)t.scrollIntoView({behavior:'smooth',block:'start'})}));
+  // 체크리스트 탭
+  const tabs=[...document.querySelectorAll('.tabs [role=tab]')];
+  const pick=tab=>tabs.forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()})});
+  // 링크 대상이 접힌 섹션·탭·펼치기 안에 있어도 보이게
+  const reveal=el=>{
+    const pane=el.closest('.pane');if(pane)pick(tabs.find(t=>t.getAttribute('aria-controls')===pane.id));
+    const h=el.closest('.howto');if(h&&h.hidden)how(hbs.find(b=>b.getAttribute('aria-controls')===h.id),true);
+    const sec=el.closest('section.acc');if(sec){set(sec,true);sync()}
+  };
+  const go=(id,smooth)=>{const el=id&&document.getElementById(id);if(!el)return false;reveal(el);el.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'});return true};
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;if(go(a.getAttribute('href').slice(1),true)){e.preventDefault();history.replaceState(null,'',a.getAttribute('href'))}});
+  window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+  go(location.hash.slice(1));
 }
 </script>
 </body>
