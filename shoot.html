@@ -201,6 +201,23 @@ details dd{margin:0;color:var(--sub)}
   .row .x{grid-column:1/3;grid-row:2}
 }
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
+/* accordion */
+.acc-h{cursor:pointer}
+.acc-t{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px;border-radius:8px}
+.acc-t:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.acc-t .chev{flex:none;width:34px;height:34px;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;transition:transform .2s}
+.acc-t .chev svg{width:14px;height:14px}
+.acc-t[aria-expanded=true] .chev{transform:rotate(180deg);background:var(--blue);color:#fff}
+.must .acc-t .chev{background:#fff;color:#E5484D}
+.must .acc-t[aria-expanded=true] .chev{background:#E5484D;color:#fff}
+section.acc.closed{padding-top:clamp(16px,2.4vw,26px);padding-bottom:clamp(16px,2.4vw,26px)}
+section.acc.closed .head{margin-bottom:0;align-items:center}
+section.acc.closed .badge{display:none}
+section.acc.closed .acc-b{display:none}
+.allbtn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--sub);border-radius:999px;padding:0 16px;min-height:38px;cursor:pointer}
+.allbtn:focus-visible{outline:3px solid var(--blue)}
+@media print{section.acc.closed .acc-b{display:block}}
+@media(prefers-reduced-motion:reduce){.acc-t .chev{transition:none}}
 </style>
 </head>
 <body>
@@ -214,6 +231,7 @@ details dd{margin:0;color:var(--sub)}
     <div>
       <h1>클럽하와이<br>온라인 VOD 촬영 가이드</h1>
       <p class="lead">줌 강의는 <b>평소처럼</b> 진행하며,<br>VOD용 영상은 <b>휴대폰으로 별도 촬영</b>해 주시기 바랍니다.</p>
+      <button type="button" class="allbtn">모두 펼치기</button>
     </div>
     <figure class="shot" style="margin:0">
       <svg viewBox="0 0 480 270" role="img" aria-label="완성된 VOD 예시 화면">
@@ -231,23 +249,6 @@ details dd{margin:0;color:var(--sub)}
       <div class="cap">완성 화면: 강의 슬라이드 위에 강연자 모습을 함께 담아 제작합니다.</div>
     </figure>
   </div>
-</section>
-
-<section class="panel must" id="must">
-  <span class="badge">필수</span>
-  <div class="head">
-    <h2>반드시 지켜 주세요</h2>
-  </div>
-  <ol class="rules" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-    <li><b>촬영 안내·카운트 후 잠깐 쉬고 시작</b><p>촬영 시작 안내나 카운트를 마친 뒤 <b>잠깐 쉬고</b> 본문을 시작해 주세요.</p></li>
-    <li><b>넘기기 전 “다음 페이지 보시죠”</b><p>장표 설명을 마치면 <b>“다음 페이지 보시죠”</b>라고 말한 뒤 넘기고, 화면이 바뀌면 설명을 이어 가 주세요.</p></li>
-    <li><b>또박또박, 진행 멘트는 줄이기</b><p><b>학교명·전형명·수치와 문장 끝</b>을 또박또박 말씀해 주세요.</p></li>
-    <li><b>카메라 화면 밖으로 벗어나지 않기</b><p>손짓 정도는 괜찮지만 <b>몸을 크게 움직이거나 일어서지 마세요.</b> 머리와 손은 항상 화면 안에.</p></li>
-    <li><b>영상·소리를 틀 땐 ‘소리 공유’ 체크</b><p>줌에서 화면을 공유할 때마다 왼쪽 아래 <b>[소리 공유]</b>를 체크해 주세요.</p></li>
-    <li><b>화면 녹화는 Full HD로 내보내기</b><p>파워포인트 녹화는 <b>Full HD (1080p)</b>로 내보내 주세요.</p></li>
-    <li><b>마이크는 전날 충전</b><p><b>마이크·수신기·케이스</b>를 촬영 전날 충전해 주세요. 케이스에 넣어 두면 함께 충전됩니다.</p></li>
-    <li><b>원본 3가지, 업로드 링크로 그대로</b><p><b>카메라 원본 · PPT 화면녹화 원본 · 편집 가능한 PPT</b>를 변환 없이 업로드 링크로. 카카오톡 전송은 안 됩니다.</p></li>
-  </ol>
 </section>
 
 <section class="panel" id="flow">
@@ -493,6 +494,23 @@ details dd{margin:0;color:var(--sub)}
   </ol>
 </section>
 
+<section class="panel must" id="must">
+  <span class="badge">필수</span>
+  <div class="head">
+    <h2>반드시 지켜 주세요</h2>
+  </div>
+  <ol class="rules" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <li><b>촬영 안내·카운트 후 잠깐 쉬고 시작</b><p>촬영 시작 안내나 카운트를 마친 뒤 <b>잠깐 쉬고</b> 본문을 시작해 주세요.</p></li>
+    <li><b>넘기기 전 “다음 페이지 보시죠”</b><p>장표 설명을 마치면 <b>“다음 페이지 보시죠”</b>라고 말한 뒤 넘기고, 화면이 바뀌면 설명을 이어 가 주세요.</p></li>
+    <li><b>또박또박, 진행 멘트는 줄이기</b><p><b>학교명·전형명·수치와 문장 끝</b>을 또박또박 말씀해 주세요.</p></li>
+    <li><b>카메라 화면 밖으로 벗어나지 않기</b><p>손짓 정도는 괜찮지만 <b>몸을 크게 움직이거나 일어서지 마세요.</b> 머리와 손은 항상 화면 안에.</p></li>
+    <li><b>영상·소리를 틀 땐 ‘소리 공유’ 체크</b><p>줌에서 화면을 공유할 때마다 왼쪽 아래 <b>[소리 공유]</b>를 체크해 주세요.</p></li>
+    <li><b>화면 녹화는 Full HD로 내보내기</b><p>파워포인트 녹화는 <b>Full HD (1080p)</b>로 내보내 주세요.</p></li>
+    <li><b>마이크는 전날 충전</b><p><b>마이크·수신기·케이스</b>를 촬영 전날 충전해 주세요. 케이스에 넣어 두면 함께 충전됩니다.</p></li>
+    <li><b>원본 3가지, 업로드 링크로 그대로</b><p><b>카메라 원본 · PPT 화면녹화 원본 · 편집 가능한 PPT</b>를 변환 없이 업로드 링크로. 카카오톡 전송은 안 됩니다.</p></li>
+  </ol>
+</section>
+
 <section class="panel" id="files">
   <div class="head">
     <h2>촬영 후 전달 파일</h2>
@@ -676,6 +694,29 @@ details dd{margin:0;color:var(--sub)}
     });
     update();
   });
+}
+</script>
+<script>
+{
+  const secs=[...document.querySelectorAll('section.panel[id]')];
+  const chev='<span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  const set=(sec,open)=>{sec.classList.toggle('closed',!open);sec.querySelector('.acc-t').setAttribute('aria-expanded',open)};
+  const allBtn=document.querySelector('.allbtn');
+  const sync=()=>{allBtn.textContent=secs.every(s=>!s.classList.contains('closed'))?'모두 접기':'모두 펼치기'};
+  secs.forEach(sec=>{
+    const head=sec.querySelector('.head'),h2=head.querySelector('h2');
+    const body=document.createElement('div');body.className='acc-b';body.id=sec.id+'-b';
+    let n=head.nextSibling;while(n){const x=n.nextSibling;body.appendChild(n);n=x}
+    sec.appendChild(body);
+    const b=document.createElement('button');b.type='button';b.className='acc-t';b.setAttribute('aria-controls',body.id);
+    b.innerHTML='<span>'+h2.innerHTML+'</span>'+chev;h2.innerHTML='';h2.appendChild(b);
+    sec.classList.add('acc');head.classList.add('acc-h');set(sec,false);
+    b.addEventListener('click',e=>{e.stopPropagation();set(sec,sec.classList.contains('closed'));sync()});
+    head.addEventListener('click',e=>{if(e.target.closest('button,a,input,label'))return;set(sec,sec.classList.contains('closed'));sync()});
+  });
+  allBtn.addEventListener('click',()=>{const open=secs.some(s=>s.classList.contains('closed'));secs.forEach(s=>set(s,open));sync()});
+  const openHash=()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.classList.contains('acc')){set(t,true);sync();t.scrollIntoView()}};
+  window.addEventListener('hashchange',openHash);openHash();
 }
 </script>
 </body>
