@@ -704,7 +704,8 @@ section.acc.closed .acc-b{display:none}
 </script>
 <script>
 {
-  const secs=[...document.querySelectorAll('section.panel[id]')];
+  const KEEP=['flow','gear']; // 항상 열어 두는 섹션(접기 없음)
+  const secs=[...document.querySelectorAll('section.panel[id]')].filter(s=>!KEEP.includes(s.id));
   const chev='<span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
   const set=(sec,open)=>{sec.classList.toggle('closed',!open);sec.querySelector('.acc-t').setAttribute('aria-expanded',open)};
   const allBtn=document.querySelector('.allbtn');
