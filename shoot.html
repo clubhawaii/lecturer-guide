@@ -258,8 +258,7 @@ section.acc.closed .acc-b{display:none}
         <li><a href="#flow">촬영 일정</a></li>
         <li><a href="#gear">장비 준비</a></li>
         <li><a href="#install">장비 설치 방법</a></li>
-        <li><a href="#setup">촬영 세팅</a></li>
-        <li><a href="#frame">촬영 구도와 완성본</a></li>
+        <li><a href="#setup">촬영 세팅과 구도</a></li>
         <li class="m"><a href="#must">반드시 지켜 주세요</a></li>
         <li><a href="#files">촬영 후 전달 파일</a></li>
         <li><a href="#prep">사전 준비 체크리스트</a></li>
@@ -348,7 +347,7 @@ section.acc.closed .acc-b{display:none}
 
 <section class="panel" id="setup">
   <div class="head">
-    <h2>촬영 세팅</h2>
+    <h2>촬영 세팅과 구도</h2>
     <p>휴대폰은 강연자 왼쪽 앞에서 비스듬히, 그린스크린은 뒤쪽에 둡니다.</p>
   </div>
   <div class="figs">
@@ -396,13 +395,9 @@ section.acc.closed .acc-b{display:none}
     <div class="key"><b>조명</b><span>얼굴 앞 1개<br>휴대폰 반대편에 배치</span></div>
     <div class="key"><b>음향</b><span>무선 마이크를<br>가슴 중앙에 부착</span></div>
   </div>
-</section>
 
-<section class="panel" id="frame">
-  <div class="head">
-    <h2>촬영 구도와 완성본</h2>
-    <p>촬영해 주신 영상은 편집 단계에서 초록 배경을 지우고 <b>강연자 모습만 따내어(누끼)</b>, 강의 슬라이드 오른쪽 아래에 얹어 완성합니다. 아래 예시처럼 찍어 주시면 됩니다.</p>
-  </div>
+  <h3 class="sub3" id="frame" style="font-size:20px;margin-top:40px">촬영 구도와 완성본</h3>
+  <p style="margin:0 0 14px;color:var(--sub);font-size:15.5px">촬영해 주신 영상은 편집 단계에서 초록 배경을 지우고 <b>강연자 모습만 따내어(누끼)</b>, 강의 슬라이드 오른쪽 아래에 얹어 완성합니다. 아래 예시처럼 찍어 주시면 됩니다.</p>
   <div class="flowline"><span>휴대폰 촬영</span><em>→</em><span>초록 배경 지우기</span><em>→</em><span>강연자 모습만 따내기</span><em>→</em><span class="on">슬라이드 오른쪽 아래에 배치</span></div>
   <div class="figs">
     <figure>
@@ -732,7 +727,7 @@ section.acc.closed .acc-b{display:none}
     head.addEventListener('click',e=>{if(e.target.closest('button,a,input,label'))return;set(sec,sec.classList.contains('closed'));sync()});
   });
   allBtn.addEventListener('click',()=>{const open=secs.some(s=>s.classList.contains('closed'));secs.forEach(s=>set(s,open));sync()});
-  const openHash=()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.classList.contains('acc')){set(t,true);sync();t.scrollIntoView()}};
+  const openHash=()=>{const el=location.hash&&document.getElementById(location.hash.slice(1));const t=el&&el.closest('section.acc');if(t){set(t,true);sync();el.scrollIntoView()}};
   const hb=document.querySelector('.howbtn'),ht=document.getElementById('screen');
   const how=o=>{ht.hidden=!o;hb.setAttribute('aria-expanded',o);hb.firstChild.textContent=o?'녹화 방법 닫기 ':'녹화 방법 보기 '};
   hb.addEventListener('click',()=>{const o=ht.hidden;how(o);if(o)ht.scrollIntoView({behavior:'smooth',block:'start'})});
