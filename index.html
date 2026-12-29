@@ -54,6 +54,21 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0;font-weight:600;lette
 .row .d{font-size:22px;font-weight:600;letter-spacing:-.01em}
 .row .t{font-size:18px;font-weight:500}
 .row .x{font-size:14.5px;color:var(--mute);line-height:1.55}
+.proc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
+.proc li{position:relative}
+.proc li:not(:last-child)::after{content:"";position:absolute;right:-21px;top:50%;margin-top:-7px;border-left:12px solid var(--blue);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.pc{display:flex;flex-direction:column;align-items:center;text-align:center;height:100%;box-sizing:border-box;background:var(--card);border-radius:16px;padding:24px 14px 20px;color:var(--ink);text-decoration:none;transition:transform .15s}
+.pc:hover{transform:translateY(-2px)}
+.pc:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.pc .pill{background:var(--blue);color:#fff;font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px}
+.pc .pi{display:grid;place-items:center;margin:18px 0 12px;color:var(--ink)}.pc .pi svg{width:30px;height:30px}
+.pc b{font-size:17.5px;font-weight:600;letter-spacing:-.01em}
+.pc .px{font-size:14px;color:var(--mute);line-height:1.55;margin-top:6px;flex:1}
+.pc .pg{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--blueT)}.pc .pg svg{width:14px;height:14px}
+.pc.on{background:var(--blue);color:#fff}.pc.on .pill{background:#fff;color:var(--blue)}.pc.on .pi{color:#fff}.pc.on .px{color:rgba(255,255,255,.88)}.pc.on .pg{color:#fff}
+@media(max-width:900px){.proc{grid-template-columns:repeat(2,minmax(0,1fr))}.proc li:nth-child(2)::after{display:none}}
+@media(max-width:560px){.proc{grid-template-columns:minmax(0,1fr);gap:26px}.proc li:not(:last-child)::after{display:block;right:auto;left:50%;top:auto;bottom:-20px;margin:0 0 0 -7px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:12px solid var(--blue);border-bottom:0}}
+@media(prefers-reduced-motion:reduce){.pc{transition:none}}
 .go{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center}
 .row.on{background:var(--blue);color:#fff}
 .row.on .x{color:rgba(255,255,255,.85)}
@@ -202,12 +217,24 @@ details dd{margin:0;color:var(--sub)}
   <div class="head">
     <h2>진행 과정</h2>
   </div>
-  <div class="rows">
-    <div class="row"><span class="d">2주 전</span><span class="t">강의 확정 및 사전 안내</span><span class="x">온라인 강의 진행 가이드와 클럽하와이 PPT 템플릿·작성 규칙을 전달드립니다. 촬영 장비 대여 일정을 안내드립니다.</span><a class="go" href="#vod" aria-label="카메라 촬영 세팅으로"><svg class="arrow"><use href="#arr"/></svg></a></div>
-    <div class="row"><span class="d">D-7</span><span class="t">자료 제출 및 리허설 영상 전달</span><span class="x">제출 폼에 핵심 주제와 파트 구성을 작성해 주세요. 리허설 영상은 강의 당일과 동일한 환경에서 30초 정도 촬영해, 발표 자료와 함께 카카오톡으로 전달해 주시면 검토 후 회신드리겠습니다.</span><a class="go" href="#deck" aria-label="발표 자료 준비로"><svg class="arrow"><use href="#arr"/></svg></a></div>
-    <div class="row on"><span class="d">D-day</span><span class="t">강의 진행</span><span class="x">강의 시작 30분 전 줌에 접속해 담당자와 함께 세팅을 마친 후, 휴대폰 촬영을 시작하고 강의를 진행해 주세요.</span><a class="go" href="#vod" aria-label="카메라 촬영 세팅으로"><svg class="arrow"><use href="#arr"/></svg></a></div>
-    <div class="row"><span class="d">강의 종료 후</span><span class="t">촬영 영상 전달</span><span class="x">강의 당일, 촬영 영상을 보내 드린 구글 드라이브 링크에 올려 주세요.</span><a class="go" href="shoot.html#files" aria-label="촬영 가이드의 전달 파일로"><svg class="arrow"><use href="#arr"/></svg></a></div>
-  </div>
+  <ol class="proc">
+    <li><a class="pc" href="#deck">
+      <span class="pill">2주 전</span><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/></svg></span>
+      <b>강의 확정·사전 안내</b><span class="px">가이드와 PPT 템플릿 전달<br>장비 대여 일정 안내</span><span class="pg">발표 자료 준비 <svg class="arrow"><use href="#arr"/></svg></span>
+    </a></li>
+    <li><a class="pc" href="#deck">
+      <span class="pill">D-7</span><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></span>
+      <b>자료·리허설 영상 전달</b><span class="px">제출 폼 작성 후 발표 자료와<br>30초 리허설 영상을 카카오톡으로</span><span class="pg">발표 자료 준비 <svg class="arrow"><use href="#arr"/></svg></span>
+    </a></li>
+    <li><a class="pc on" href="#vod">
+      <span class="pill">D-day</span><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span>
+      <b>강의 진행</b><span class="px">30분 전 줌 접속·세팅 후<br>휴대폰 촬영 시작</span><span class="pg">카메라 촬영 세팅 <svg class="arrow"><use href="#arr"/></svg></span>
+    </a></li>
+    <li><a class="pc" href="shoot.html#files">
+      <span class="pill">강의 종료 후</span><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8a4 4 0 0 1 0 8"/><path d="M12 12v8M9 15l3-3 3 3"/></svg></span>
+      <b>촬영 영상 전달</b><span class="px">강의 당일 구글 드라이브<br>링크에 업로드</span><span class="pg">전달 파일 보기 <svg class="arrow"><use href="#arr"/></svg></span>
+    </a></li>
+  </ol>
 </section>
 
 <section class="panel" id="deck">
