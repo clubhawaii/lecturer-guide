@@ -262,7 +262,6 @@ section.acc.closed .acc-b{display:none}
     <nav class="toc" aria-label="목차">
       <b class="toc-t">목차</b>
       <ol>
-        <li><a href="#flow">촬영 일정</a></li>
         <li><a href="#gear">장비 준비와 설치</a></li>
         <li><a href="#setup">촬영 세팅과 구도</a></li>
         <li class="m"><a href="#must">반드시 지켜 주세요</a></li>
@@ -270,17 +269,6 @@ section.acc.closed .acc-b{display:none}
         <li><a href="#files">촬영 후 전달 파일</a></li>
       </ol>
     </nav>
-  </div>
-</section>
-
-<section class="panel" id="flow">
-  <div class="head">
-    <h2>촬영 일정</h2>
-  </div>
-  <div class="rows">
-    <div class="row"><span class="d">D-7</span><span class="t">리허설 영상·자료 전달</span><span class="x">강의 당일과 동일한 환경에서 30초 정도 촬영해 주세요. 촬영 영상은 발표 자료와 함께 카카오톡으로 전달해 주시면 검토 후 회신드리겠습니다.</span><a class="go" href="#prep" aria-label="사전 준비 체크리스트로"><svg class="arrow"><use href="#arr"/></svg></a></div>
-    <div class="row on"><span class="d">D-day</span><span class="t">강의 및 촬영</span><span class="x">강의 시작 30분 전 줌에 접속해 담당자와 함께 세팅을 마친 후, 휴대폰 촬영을 시작하고 강의를 진행해 주세요.</span><a class="go" href="#before" aria-label="녹화 직전 체크리스트로"><svg class="arrow"><use href="#arr"/></svg></a></div>
-    <div class="row"><span class="d">강의 종료 후</span><span class="t">촬영 영상 전달</span><span class="x">강의 당일, 촬영 영상을 보내 드린 구글 드라이브 링크에 올려 주세요.</span><a class="go" href="#files" aria-label="전달 파일로"><svg class="arrow"><use href="#arr"/></svg></a></div>
   </div>
 </section>
 
@@ -693,7 +681,7 @@ section.acc.closed .acc-b{display:none}
 </script>
 <script>
 {
-  const KEEP=['flow','gear']; // 항상 열어 두는 섹션(접기 없음)
+  const KEEP=['gear']; // 항상 열어 두는 섹션(접기 없음)
   const secs=[...document.querySelectorAll('section.panel[id]')].filter(s=>!KEEP.includes(s.id));
   const chev='<span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
   const set=(sec,open)=>{sec.classList.toggle('closed',!open);sec.querySelector('.acc-t').setAttribute('aria-expanded',open)};
